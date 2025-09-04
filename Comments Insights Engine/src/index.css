@@ -1,0 +1,144 @@
+/**
+ * =====================================
+ *         UI DESIGN SYSTEM
+ * =====================================
+ * 
+ * Project: Smart Comment Management System
+ * Type: Professional Dashboard
+ * 
+ * DESIGN PHILOSOPHY
+ * -----------------
+ * Core Principle: Efficient workflow with intelligent insights
+ * Design Style: Professional Dashboard with AI-first approach
+ * Emotion Goal: Confidence, productivity, and smart automation
+ * 
+ * VISUAL LANGUAGE
+ * ----------------
+ * Primary Focus: Data-driven interface with clear visual hierarchy
+ * Hierarchy: Header → Action bar → Content grid → Details panel
+ * Whitespace: Generous spacing for complex data visualization
+ * 
+ * COLOR SYSTEM
+ * -------------
+ * Use HSL format with percentages: --primary: 222 47% 11%; (NOT: 15 23 42)
+ * Primary: 220 70% 50% - Trust and intelligence (AI blue)
+ * Secondary: 210 40% 25% - Professional depth
+ * Accent: 142 76% 36% - Success and positive sentiment
+ * Warning: 38 92% 50% - Neutral sentiment alerts
+ * Destructive: 0 84% 60% - Negative sentiment emphasis
+ * 
+ * TYPOGRAPHY
+ * ----------
+ * Display: Clean sans-serif for headers and metrics
+ * Body: Readable interface text with proper line height
+ * Scale: Clear distinction between data, labels, and actions
+ * 
+ * INTERACTIONS
+ * ------------
+ * Feedback: Immediate visual response for AI processing
+ * Transitions: Smooth 200ms for state changes
+ * States: Clear loading, processing, and completion indicators
+ * 
+ * ACCESSIBILITY
+ * -------------
+ * Contrast: WCAG AA for all text on backgrounds
+ * Focus: Clear keyboard navigation for power users
+ * Motion: Subtle animations that don't distract from workflow
+ * ====================================
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 84% 4.9%;
+    --primary: 220 70% 50%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 142 76% 36%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 220 70% 50%;
+    --radius: 0.5rem;
+    --warning: 38 92% 50%;
+    --success: 142 76% 36%;
+  }
+
+  .dark {
+    --background: 222 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 220 70% 50%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 32% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 142 76% 36%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 32% 17%;
+    --input: 217 32% 17%;
+    --ring: 220 70% 50%;
+    --warning: 38 92% 50%;
+    --success: 142 76% 36%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .dashboard-card {
+    @apply bg-card border border-border rounded-lg p-6 shadow-sm;
+  }
+  
+  .sentiment-positive {
+    @apply bg-green-50 text-green-700 border-green-200;
+  }
+  
+  .sentiment-neutral {
+    @apply bg-yellow-50 text-yellow-700 border-yellow-200;
+  }
+  
+  .sentiment-negative {
+    @apply bg-red-50 text-red-700 border-red-200;
+  }
+  
+  .comment-card {
+    @apply bg-card border border-border rounded-lg p-4 hover:shadow-md transition-shadow duration-200;
+  }
+  
+  .reply-preview {
+    @apply bg-muted/50 border border-border rounded-lg p-3 text-sm;
+  }
+  
+  .processing-animation {
+    @apply animate-pulse bg-gradient-to-r from-primary/20 to-accent/20;
+  }
+}
